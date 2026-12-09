@@ -126,32 +126,31 @@
                  try
                 {
                       Console.WriteLine("Navigating to todos app.");
-                    driver.Navigate().GoToUrl("https://lambdatest.github.io/sample-todo-app/");
+                    driver.Navigate().GoToUrl("https://www.testmuai.com/selenium-playground/todo-app/");
 
                     driver.FindElement(By.Name("li4")).Click();
                     Console.WriteLine("Clicking Checkbox");
                     driver.FindElement(By.Name("li5")).Click();
 
-                    // If both clicks worked, then te following List should have length 2
-                    IList<IWebElement> elems = driver.FindElements(By.ClassName("done-true"));
-                    // so we'll assert that this is correct.
-                    if ( elems.Count != 2)
-                    throw new Exception();
+                    // If both clicks worked, both checkboxes are now ticked
+                    if (!driver.FindElement(By.Name("li4")).Selected || !driver.FindElement(By.Name("li5")).Selected)
+                        throw new Exception("li4 and li5 should be ticked after clicking them");
                     
                     Console.WriteLine("Entering Text");
                     driver.FindElement(By.Id("sampletodotext")).SendKeys("Yey, Let's add it to list");
                     driver.FindElement(By.Id("addbutton")).Click();
 
                     // lets also assert that the new todo we added is in the list
-                    string spanText = driver.FindElement(By.XPath("/html/body/div/div/div/ul/li[6]/span")).Text;
+                    string spanText = driver.FindElement(By.XPath("//input[@name='li6']/following-sibling::span")).Text;
                   if (!"Yey, Let's add it to list".Equals(spanText))
-                    throw new Exception();
+                    throw new Exception("the new todo should be the 6th item");
                
                     ((IJavaScriptExecutor)driver).ExecuteScript("lambda-status=passed");
                
                 }
-                catch
+                catch (Exception e)
                 {
+                    Console.WriteLine("Test failed on " + capabilities.BrowserName + ": " + e.Message);
                     ((IJavaScriptExecutor)driver).ExecuteScript("lambda-status=failed");
                 }
                 finally{  

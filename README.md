@@ -17,7 +17,7 @@ With TestMu AI (Formerly LambdaTest), you can perform End-to-End (E2E) testing b
 
 ### Prerequisites
 
-- .NET SDK 2.1 or higher
+- [.NET SDK](https://dotnet.microsoft.com/download) 6 or newer
 - Selenium WebDriver for C#
 - A TestMu AI (Formerly LambdaTest) account with your username and access key
 
@@ -41,8 +41,8 @@ export LT_ACCESS_KEY="YOUR_ACCESS_KEY"
 **Windows:**
 
 ```bash
-set LT_USERNAME="YOUR_USERNAME"
-set LT_ACCESS_KEY="YOUR_ACCESS_KEY"
+set LT_USERNAME=YOUR_USERNAME
+set LT_ACCESS_KEY=YOUR_ACCESS_KEY
 ```
 
 ### Run tests
