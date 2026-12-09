@@ -150,7 +150,7 @@
                 }
                 catch (Exception e)
                 {
-                    Console.WriteLine("Test failed: " + e.Message);
+                    Console.WriteLine("Test failed on " + capabilities.BrowserName + ": " + e.Message);
                     ((IJavaScriptExecutor)driver).ExecuteScript("lambda-status=failed");
                 }
                 finally{  
